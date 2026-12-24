@@ -1,12 +1,395 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>밤사이 — 알아서 써지는 일기</title><meta name="description" content="폰에 남은 하루의 기록으로 일기를 쓰는 앱, 밤사이"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="in"><a class="brand" href="./"><span class="moon"></span>밤사이</a><nav aria-label="주 메뉴"><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="mailto:ghfnrktl23@gmail.com">문의</a></nav></div></header>
-<section class="hero"><div class="in"><h1>깜빡하고 잠든 날도<br>아침이면 일기가 와 있어요</h1><p>밤사이는 그날 찍은 사진, 다녀온 곳, 일정과 걸음 수를 모아 하루를 정리해 주는 일기 앱이에요. 직접 써도 되고, 프리미엄을 쓰면 자정에 일기가 알아서 써져요.</p></div></section>
-<main>
-<div class="cards">
-<div class="card"><h2>기록은 알아서 모여요</h2><p>사진, 머문 곳, 일정, 걸음 수, 수면. 켜 둔 것만 이 폰 안에 쌓여요.</p></div>
-<div class="card"><h2>보면서 직접 쓰기</h2><p>그날 지도와 사진을 옆에 두고 일기를 쓸 수 있어요. 무료예요.</p></div>
-<div class="card"><h2>자정에 도착하는 일기</h2><p>프리미엄은 그날 기록으로 AI가 한 편을 써서 아침에 보내 줘요.</p></div>
-</div>
-<article><h1>도움이 필요하면</h1><p class="meta">앱 버전과 기기 모델, 어떤 화면에서 무슨 일이 있었는지 적어 보내 주세요.</p><p><a href="mailto:ghfnrktl23@gmail.com">ghfnrktl23@gmail.com</a>으로 연락하면 확인 후 답장 드려요. 구독 해지와 환불은 Google Play의 구독 메뉴에서 할 수 있어요.</p><p><a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a></p></article>
+<!doctype html>
+<html lang="ko" data-store="soon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>밤사이 - 알아서 써지는 AI 일기 | 자고 일어나면 일기가 와 있어요</title>
+<meta name="description" content="피곤해서 그냥 잠든 날도 아침이면 일기가 와 있어요. 그날 찍은 사진, 다녀온 곳, 일정으로 하루를 써 주는 AI 일기 앱 밤사이. 가입 없이 시작하고, 일기는 내 폰에만 저장돼요.">
+<link rel="canonical" href="https://haruple97.github.io/bamsai/">
+<meta name="theme-color" content="#050A1C">
+<meta name="format-detection" content="telephone=no">
+<!-- 검색 등록용 확인 태그 자리: 구글 서치 콘솔 / 네이버 서치어드바이저에서 받은 태그를 여기에 넣어요.
+<meta name="google-site-verification" content="">
+<meta name="naver-site-verification" content="">
+-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="밤사이">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://haruple97.github.io/bamsai/">
+<meta property="og:title" content="밤사이 - 자고 일어나면 일기가 와 있어요">
+<meta property="og:description" content="그날 찍은 사진, 다녀온 곳, 일정으로 하루를 써 주는 AI 일기. 가입 없이 시작하고, 일기는 내 폰에만 저장돼요.">
+<meta property="og:image" content="https://haruple97.github.io/bamsai/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="밤사이: 자고 일어나면 일기가 와 있어요">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="밤사이 - 자고 일어나면 일기가 와 있어요">
+<meta name="twitter:description" content="그날 찍은 사진, 다녀온 곳, 일정으로 하루를 써 주는 AI 일기.">
+<meta name="twitter:image" content="https://haruple97.github.io/bamsai/assets/img/og.jpg">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="image" href="assets/img/screen-diary.webp" type="image/webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"MobileApplication","@id":"https://haruple97.github.io/bamsai/#app","name":"밤사이","alternateName":"밤사이 - 알아서 써지는 AI 일기","description":"그날 찍은 사진, 다녀온 곳, 일정으로 하루를 써 주는 AI 일기 앱. 가입 없이 시작하고, 일기는 폰에만 저장돼요.","url":"https://haruple97.github.io/bamsai/","image":"https://haruple97.github.io/bamsai/assets/img/icon-512.png","screenshot":"https://haruple97.github.io/bamsai/assets/img/og.jpg","operatingSystem":"Android 10 이상","applicationCategory":"LifestyleApplication","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"author":{"@type":"Person","name":"김동환"}},
+{"@type":"WebSite","@id":"https://haruple97.github.io/bamsai/#site","url":"https://haruple97.github.io/bamsai/","name":"밤사이","inLanguage":"ko"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"정말 아무것도 안 써도 일기가 오나요?","acceptedAnswer":{"@type":"Answer","text":"밤사이 프리미엄을 쓰면 자정이 지나 그날 폰에 남은 흔적으로 AI가 일기를 써 둬요. 흔적이 너무 적은 날은 건너뛰는데, 기분 하나나 짧은 기록만 남겨도 일기가 발행돼요."}},
+{"@type":"Question","name":"무료로도 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 흔적 모으기, 직접 쓰기, 달력, 인사이트는 무료예요. AI가 써 주는 일기와 사진 장면 읽기는 밤사이 프리미엄에 들어 있어요."}},
+{"@type":"Question","name":"내 일기가 서버에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 흔적과 일기는 폰 안에만 저장돼요. 가입이나 로그인도 없어요. AI 일기를 쓸 때만 그날 흔적을 정리한 내용을 AI 서비스로 보내고, 써진 일기는 서버에 남지 않아요."}},
+{"@type":"Question","name":"AI에는 무엇을 보내나요?","acceptedAnswer":{"@type":"Answer","text":"다닌 곳 이름, 일정 제목, 걸음 수 같은 숫자, 내가 남긴 기록을 보내요. 전화번호와 이메일은 지우고 보내고, 카카오톡 메시지 본문과 사진 원본은 보내지 않아요. 사진 장면 읽기를 켜면 작게 줄인 사진 몇 장을 보내는데, 설정에서 끌 수 있어요."}},
+{"@type":"Question","name":"아이폰에서도 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"지금은 Android 10 이상 폰에서 쓸 수 있어요."}},
+{"@type":"Question","name":"폰을 바꾸면 일기는 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"설정에서 백업을 켜 두면 내 구글 드라이브에 저장돼서, 새 폰에서 다시 불러올 수 있어요."}},
+{"@type":"Question","name":"구독은 어떻게 해지하나요?","acceptedAnswer":{"@type":"Answer","text":"Google Play 앱의 결제 및 정기 결제 › 정기 결제에서 언제든 해지할 수 있어요. 해지해도 결제한 기간이 끝날 때까지 프리미엄을 쓸 수 있고, 그동안 쓴 일기는 그대로 남아요."}}
+]}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3.5" fill="#F2A7B5"/><circle cx="9" cy="10" r="2" fill="#fff"/><path d="M4.5 18.5l5-5.2 3.8 3.8 2.7-2.6 3.5 3.5a3.4 3.4 0 0 1-2 .5h-11a3.4 3.4 0 0 1-2-.5z" fill="#E2768C"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#45B99A"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3.5" fill="#8FB2F0"/><path d="M3 8.5A3.5 3.5 0 0 1 6.5 5h11A3.5 3.5 0 0 1 21 8.5V10H3z" fill="#5B86D9"/><circle cx="8" cy="15" r="1.4" fill="#fff"/><circle cx="12" cy="15" r="1.4" fill="#FFB84D"/><circle cx="16" cy="15" r="1.4" fill="#fff"/></symbol>
+<symbol id="i-step" viewBox="0 0 24 24"><ellipse cx="8" cy="9" rx="3" ry="4.5" fill="#F4A37C"/><ellipse cx="16" cy="13" rx="3" ry="4.5" fill="#F4A37C"/><circle cx="8" cy="15.6" r="1.5" fill="#F4A37C"/><circle cx="16" cy="19.6" r="1.5" fill="#F4A37C"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h10l4 4v10a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18z" fill="#F2B68A"/><path d="M8.5 11h7M8.5 14.5h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z" fill="#F28B8B"/></symbol>
+<symbol id="i-app" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="#B9A6F2"/><rect x="8.5" y="6" width="3" height="3" rx="1" fill="#fff"/><rect x="12.5" y="6" width="3" height="3" rx="1" fill="#fff"/><rect x="8.5" y="10" width="3" height="3" rx="1" fill="#fff"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 9.5C5 6 8 4 12 4s7 2 7 5.5S16.5 15 12 15c-.7 0-1.3 0-1.9-.2L6.5 17l.6-3.2C5.8 12.800 5 11.300 5 9.500z" fill="#F0D36A"/><circle cx="9" cy="9.6" r="1" fill="#9C7A12"/><circle cx="12" cy="9.6" r="1" fill="#9C7A12"/><circle cx="15" cy="9.6" r="1" fill="#9C7A12"/></symbol>
+<symbol id="i-cake" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2.5" fill="#F5A3C0"/><path d="M4 14.5c2 1.6 4 1.6 6 0s4-1.600 6 0 2.700 1.200 4 0" stroke="#fff" stroke-width="1.6" fill="none"/><rect x="11.200" y="6.500" width="1.6" height="4.500" rx=".8" fill="#E77AA1"/><circle cx="12" cy="5" r="1.4" fill="#FFB84D"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".16"/><path d="M7.500 12.300l3 3 6-6.300" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6.500l5.500 5.500-5.500 5.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M6.500 10.500L12 16l5.500-5.500M5 20h14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 3l1.900 5.100L17 10l-5.100 1.900L10 17l-1.900-5.100L3 10l5.100-1.900z" fill="currentColor"/><path d="M18.500 14l.9 2.600 2.600.9-2.600.9-.9 2.600-.9-2.600-2.600-.9 2.600-.9z" fill="currentColor"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.700" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.800 20c.8-3.600 3.700-5.500 7.200-5.500s6.400 1.900 7.200 5.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.500" y="2.500" width="11" height="19" rx="2.800" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.500 18h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10.500" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</defs>
+</svg>
+
+<header class="nav" data-tone="dark">
+  <div class="nav-in">
+    <a class="brand" href="./" aria-label="밤사이 홈"><img src="assets/img/icon-96.webp" width="32" height="32" alt=""><span>밤사이</span></a>
+    <nav aria-label="주 메뉴">
+      <a href="#diary">일기</a>
+      <a href="#features">기능</a>
+      <a href="#privacy">개인정보</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="contact.html">문의</a>
+    </nav>
+    <a class="btn btn-sm" href="#download">앱 받기</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. 밤 -->
+<section class="hero" data-tone="dark">
+  <div class="stars" aria-hidden="true"><i class="stars-a"></i><i class="stars-b"></i><i class="stars-c"></i></div>
+  <div class="moon" aria-hidden="true" data-parallax="0.12"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow"><svg aria-hidden="true"><use href="#i-spark"/></svg>알아서 써지는 AI 일기</p>
+    <h1>자고 일어나면<br>일기가 와 있어요</h1>
+    <p class="lead">피곤해서 그냥 잠든 날에도,<br>사진과 다녀온 곳으로 일기가 발행돼요.</p>
+    <div class="cta-row">
+      <a class="btn btn-light store-live" data-store-link href="https://play.google.com/store/apps/details?id=com.haruple.lifelog"><svg aria-hidden="true"><use href="#i-down"/></svg>Google Play에서 받기</a>
+      <span class="btn btn-light is-soon store-soon">곧 Google Play에 나와요</span>
+      <span class="cta-note">Android · 가입 없이 바로 시작해요</span>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="notif">
+      <img src="assets/img/icon-96.webp" width="46" height="46" alt="">
+      <div><div class="n-app">밤사이 · 오전 7:40</div><div class="n-title">어제의 일기가 발행됐어요</div><div class="n-body">을지로에서 연말 계획을 세운 날</div></div>
+    </div>
+    <div class="phone"><div class="phone-screen"><img src="assets/img/screen-diary.webp" width="720" height="1488" alt="" fetchpriority="high"></div></div>
+  </div>
+</section>
+
+<!-- 2. 하룻밤 -->
+<section class="story" data-tone="dark" aria-label="밤사이 하룻밤 동안 일어나는 일">
+  <div class="story-sticky">
+    <div class="sky-l sky-night"></div>
+    <div class="sky-l sky-dawn"></div>
+    <div class="sky-l sky-morning"></div>
+    <div class="stars" aria-hidden="true"><i class="stars-a"></i><i class="stars-b"></i><i class="stars-c"></i></div>
+    <div class="sun" aria-hidden="true"></div>
+    <div class="story-in">
+      <div class="caps">
+        <div class="cap is-on">
+          <p class="when">밤 11:48</p>
+          <h2>피곤해서<br>그냥 잠든 밤</h2>
+          <p>오늘도 일기는 못 썼어요. 괜찮아요.</p>
+        </div>
+        <div class="cap">
+          <p class="when">자정이 지나면</p>
+          <h2>자는 동안<br>하루의 흔적이 모여요</h2>
+          <p>찍은 사진, 머문 곳, 일정, 걸음 수. 오늘 폰에 남은 것들로 일기를 써요.</p>
+        </div>
+        <div class="cap">
+          <p class="when">아침 7:40</p>
+          <h2>눈을 뜨면<br>일기가 와 있어요</h2>
+          <p>어제 하루가 한 편의 일기로 발행됐어요.</p>
+        </div>
+        <div class="rail" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="moon-wrap">
+          <svg viewBox="-60 -60 120 120">
+            <defs>
+              <radialGradient id="mg" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF7DC"/><stop offset=".45" stop-color="#FFE2A0"/><stop offset="1" stop-color="#F4B649"/></radialGradient>
+              <mask id="mm"><rect x="-60" y="-60" width="120" height="120" fill="#000"/><circle r="50" fill="#fff"/><circle id="moonShade" r="50" cx="-26" cy="-6" fill="#000"/></mask>
+            </defs>
+            <circle r="50" fill="rgba(255,226,160,.12)"/>
+            <circle r="50" fill="url(#mg)" mask="url(#mm)"/>
+          </svg>
+        </div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="lock">
+              <div class="lock-date" id="lockDate">12월 23일 수요일</div>
+              <div class="lock-clock" id="lockClock">11:48</div>
+              <div class="lock-zz">오늘의 흔적을 모으는 중</div>
+              <div class="lock-foot"><i></i><i></i></div>
+              <div class="lock-bar"></div>
+            </div>
+          </div>
+          <div class="notif">
+            <img src="assets/img/icon-96.webp" width="46" height="46" alt="">
+            <div><div class="n-app">밤사이 · 지금</div><div class="n-title">어제의 일기가 발행됐어요</div><div class="n-body">을지로에서 연말 계획을 세운 날</div></div>
+          </div>
+        </div>
+        <div class="trace"><span class="ic"><svg><use href="#i-photo"/></svg></span><span><em>사진</em><strong>9장</strong></span></div>
+        <div class="trace"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><em>머문 곳</em><strong>덕수궁 돌담길</strong></span></div>
+        <div class="trace"><span class="ic"><svg><use href="#i-cal"/></svg></span><span><em>일정</em><strong>오후 3시 디자인 리뷰</strong></span></div>
+        <div class="trace"><span class="ic"><svg><use href="#i-step"/></svg></span><span><em>걸음</em><strong>11,240</strong></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 이런 일기가 와요 -->
+<section class="sec" id="diary" data-tone="light">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker">이런 일기가 와요</p>
+      <h2>내가 보낸 하루가<br>그대로 글이 돼요</h2>
+      <p>흔적에 없는 일은 쓰지 않아요. 마음에 안 드는 곳은 언제든 직접 고칠 수 있어요.</p>
+    </div>
+    <div class="diary-grid">
+      <article class="diary-card rv" aria-label="일기 예시">
+        <div class="diary-meta"><span>12월 23일 수요일</span><span aria-hidden="true">·</span><span class="ai-mark"><svg aria-hidden="true"><use href="#i-spark"/></svg>AI 일기</span></div>
+        <h3>을지로에서 연말 계획을 세운 날</h3>
+        <span class="mood-pill"><i aria-hidden="true"></i>좋아요</span>
+        <div class="diary-body">
+          <p>점심을 먹고 <mark data-s="place">덕수궁 돌담길을 한 바퀴</mark> 돌았다. 바람이 차서 금방 들어갈 생각이었는데, 담장을 따라 걷다 보니 회사까지 빙 돌아서 들어갔다.</p>
+          <p><mark data-s="cal" style="--md:.15s">오후 세 시 디자인 리뷰</mark>는 <mark data-s="note" style="--md:.3s">생각보다 순하게 끝났다.</mark> 지난주에 고친 화면을 다들 좋다고 해서 괜히 어깨가 가벼워졌다.</p>
+          <p>저녁엔 <mark data-s="cal" style="--md:.45s">지수랑</mark> <mark data-s="place" style="--md:.6s">을지로에서</mark> 만났다. 골목 안쪽 국숫집은 여전히 줄이 길었고, 기다리는 동안 둘이서 연말 계획을 한참 떠들었다. <mark data-s="note" style="--md:.75s">지수는 올해 처음으로 혼자 여행을 가 보겠다고 했다.</mark></p>
+          <p>집에 오는 길에 <mark data-s="photo" style="--md:.9s">붕어빵을 세 개</mark> 샀다. 하나는 버스 정류장에서 다 먹어 버렸다.</p>
+        </div>
+        <div class="tags"><span>#덕수궁 돌담길</span><span>#을지로 국숫집</span><span>#지수와 연말 계획</span></div>
+      </article>
+      <aside class="src-panel rv" style="--d:.12s" aria-label="이 일기에 쓰인 것">
+        <p class="src-title">이 일기에 쓰인 것</p>
+        <button type="button" class="src" data-s="place"><span class="ic"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span><em>머문 곳</em><strong>덕수궁 돌담길 · 을지로</strong></span></button>
+        <button type="button" class="src" data-s="cal"><span class="ic"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><span><em>캘린더 일정</em><strong>디자인 리뷰 · 지수와 저녁</strong></span></button>
+        <button type="button" class="src" data-s="photo"><span class="ic"><svg aria-hidden="true"><use href="#i-photo"/></svg></span><span><em>사진</em><strong>길에서 찍은 붕어빵</strong></span></button>
+        <button type="button" class="src" data-s="note"><span class="ic"><svg aria-hidden="true"><use href="#i-note"/></svg></span><span><em>내가 남긴 기록</em><strong>오늘 있었던 일 두 줄</strong></span></button>
+        <p class="src-note">눌러 보면 일기의 어느 문장이 어디서 왔는지 보여요.</p>
+      </aside>
+    </div>
+
+    <div class="connect rv">
+      <div>
+        <h3>연동한 만큼<br>일기에 담겨요</h3>
+        <p>켜 둔 것만 읽고, 언제든 끌 수 있어요.</p>
+      </div>
+      <div class="pills">
+        <span><svg aria-hidden="true"><use href="#i-photo"/></svg>사진</span>
+        <span><svg aria-hidden="true"><use href="#i-pin"/></svg>위치</span>
+        <span><svg aria-hidden="true"><use href="#i-cal"/></svg>캘린더</span>
+        <span><svg aria-hidden="true"><use href="#i-heart"/></svg>헬스 커넥트</span>
+        <span><svg aria-hidden="true"><use href="#i-step"/></svg>이동 수단</span>
+        <span><svg aria-hidden="true"><use href="#i-app"/></svg>앱 사용 시간</span>
+        <span><svg aria-hidden="true"><use href="#i-bell"/></svg>알림</span>
+        <span><svg aria-hidden="true"><use href="#i-cake"/></svg>기념일</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 기능 -->
+<section class="sec" id="features" data-tone="light" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker">일기 말고도</p>
+      <h2>쓰지 않은 날도,<br>쓰고 싶은 날도</h2>
+    </div>
+    <div class="bento">
+      <article class="tile t-map rv">
+        <h3>다녀온 길이<br>지도에 남아요</h3>
+        <p>어디서 얼마나 머물렀는지 순서대로 보여 줘요.</p>
+        <div class="art">
+          <div class="shot"><img src="assets/img/screen-map.webp" width="720" height="1000" loading="lazy" alt="하루 동안 다닌 길이 그려진 지도 화면"></div>
+          <div class="shot"><img src="assets/img/card-timeline.webp" width="720" height="655" loading="lazy" alt="집, 회사, 덕수궁 돌담길, 을지로 국숫집 순서로 머문 시간이 적힌 목록"></div>
+        </div>
+      </article>
+      <article class="tile t-mood rv" style="--d:.08s">
+        <h3>기분 하나만<br>눌러 두세요</h3>
+        <p>오늘 남긴 기분과 짧은 기록이 그날 일기에 담겨요.</p>
+        <div class="art">
+          <div class="mood-wrap">
+            <div class="shot"><img src="assets/img/card-mood.webp" width="754" height="284" loading="lazy" alt="최고예요, 좋아요, 보통이에요, 피곤해요, 힘들어요 다섯 가지 기분 얼굴"></div>
+            <span class="tap" aria-hidden="true"></span>
+          </div>
+          <div class="ask" aria-hidden="true"><b>나중에 오늘을 떠올린다면 어떤 장면이 먼저 생각날 것 같아요?</b><span>답 쓰기</span></div>
+        </div>
+      </article>
+      <article class="tile t-cal rv">
+        <h3>한 달 치 일기가<br>표지로 쌓여요</h3>
+        <p>날마다 다른 하늘 그림이 표지로 붙어요.</p>
+        <div class="art"><div class="shot"><img src="assets/img/card-calendar.webp" width="800" height="665" loading="lazy" alt="날짜마다 하늘 그림 표지가 붙은 12월 달력"></div></div>
+      </article>
+      <article class="tile t-ins rv" style="--d:.08s">
+        <h3>언제 기분이<br>좋았는지 보여요</h3>
+        <p>기분과 잠, 걸음을 한 주씩 돌아봐요.</p>
+        <div class="art">
+          <div class="shot"><img src="assets/img/card-chart.webp" width="800" height="638" loading="lazy" alt="일주일 기분 변화 그래프"></div>
+          <div class="shot"><img src="assets/img/card-summary.webp" width="800" height="458" loading="lazy" alt="최근 7일 수면과 걸음 요약"></div>
+        </div>
+      </article>
+      <article class="tile t-write rv">
+        <div class="copy">
+          <h3>직접 쓰고 싶은<br>날도 있으니까요</h3>
+          <p>그날 다닌 곳과 사진, 걸음 수를 옆에 두고 쓸 수 있어요.</p>
+        </div>
+        <div class="art">
+          <div class="shot stat"><img src="assets/img/card-stats.webp" width="760" height="147" loading="lazy" alt="걸음 13,870, 수면 9시간 5분, 사진 12장"></div>
+          <div class="phone"><div class="phone-screen"><img src="assets/img/screen-editor.webp" width="720" height="1488" loading="lazy" alt="일기를 직접 쓰는 화면"></div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 개인정보 -->
+<section class="sec" id="privacy" data-tone="light" style="padding-top:0">
+  <div class="wrap">
+    <div class="vault rv">
+      <div class="stars" aria-hidden="true"><i class="stars-a"></i><i class="stars-c"></i></div>
+      <div class="sec-head" style="position:relative">
+        <p class="kicker">일기니까, 더 조심스럽게</p>
+        <h2>내 하루는<br>내 폰에 있어요</h2>
+        <p>일기는 누구에게도 보여 주고 싶지 않은 글이잖아요. 그래서 처음부터 계정을 만들지 않게 했어요.</p>
+      </div>
+      <div class="vault-grid" style="position:relative">
+        <div class="v-item"><span class="ic"><svg aria-hidden="true"><use href="#i-user"/></svg></span><h3>가입도 로그인도 없어요</h3><p>이메일도 비밀번호도 묻지 않아요. 누가 쓰는지 저희도 몰라요.</p></div>
+        <div class="v-item"><span class="ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><h3>흔적과 일기는 폰 안에만</h3><p>저희 서버에 쌓아 두지 않아요. 백업은 내 구글 드라이브에만 저장돼요.</p></div>
+        <div class="v-item"><span class="ic"><svg aria-hidden="true"><use href="#i-eye"/></svg></span><h3>AI에 보내는 내용을 미리 봐요</h3><p>AI 일기를 쓸 때만, 필요한 만큼만 보내요. 전화번호와 이메일은 지우고, 무엇이 나가는지 설정에서 볼 수 있어요.</p></div>
+        <div class="v-item"><span class="ic"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><h3>지문이나 얼굴로 잠가요</h3><p>앱 잠금을 켜 두면 폰을 건네도 일기는 열리지 않아요.</p></div>
+      </div>
+      <a class="text-link" href="privacy.html" style="position:relative">개인정보처리방침 읽기<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 무료와 프리미엄 -->
+<section class="sec" id="plans" data-tone="light" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <p class="kicker">무료와 프리미엄</p>
+      <h2>그냥 써도 좋고,<br>프리미엄이면 알아서 와요</h2>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <p class="tag">무료로 쓸 수 있어요</p>
+        <h3>모으고, 직접 쓰기</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>하루의 흔적 모으기<small>사진, 다닌 곳, 일정, 걸음, 수면</small></span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>흔적을 보면서 직접 쓰기</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>달력과 표지, 다닌 곳 지도</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>기분·잠·걸음 인사이트</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>앱 잠금, 구글 드라이브 백업</span></li>
+        </ul>
+      </div>
+      <div class="plan pro rv" style="--d:.08s">
+        <div class="stars" aria-hidden="true"><i class="stars-a"></i></div>
+        <p class="tag" style="position:relative">밤사이 프리미엄</p>
+        <h3 style="position:relative">자고 일어나면 와 있는 일기</h3>
+        <ul style="position:relative">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>매일 밤 AI가 쓰는 일기<small>자정이 지나면 그날 일기가 발행돼요</small></span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>사진 장면 읽기<small>사진에 찍힌 것까지 보고 일기에 담아요</small></span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>지난 7일 채우기<small>건너뛴 날은 달력에서 골라 쓸 수 있어요</small></span></li>
+        </ul>
+        <p class="fine" style="position:relative">처음 구독하면 무료 체험으로 먼저 써 볼 수 있어요. 구독과 해지는 Google Play에서 해요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 자주 묻는 질문 -->
+<section class="sec" id="faq" data-tone="light" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <p class="kicker">자주 묻는 질문</p>
+      <h2>궁금한 게 있다면</h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>정말 아무것도 안 써도 일기가 오나요?</summary><div class="a">밤사이 프리미엄을 쓰면 자정이 지나 그날 폰에 남은 흔적으로 AI가 일기를 써 둬요. 흔적이 너무 적은 날은 건너뛰는데, 기분 하나나 짧은 기록만 남겨도 일기가 발행돼요.</div></details>
+      <details><summary>무료로도 쓸 수 있나요?</summary><div class="a">네. 흔적 모으기, 직접 쓰기, 달력, 인사이트는 무료예요. AI가 써 주는 일기와 사진 장면 읽기는 밤사이 프리미엄에 들어 있어요.</div></details>
+      <details><summary>내 일기가 서버에 저장되나요?</summary><div class="a">아니요. 흔적과 일기는 폰 안에만 저장돼요. 가입이나 로그인도 없어요. AI 일기를 쓸 때만 그날 흔적을 정리한 내용을 AI 서비스로 보내고, 써진 일기는 서버에 남지 않아요.</div></details>
+      <details><summary>AI에는 무엇을 보내나요?</summary><div class="a">다닌 곳 이름, 일정 제목, 걸음 수 같은 숫자, 내가 남긴 기록을 보내요. 전화번호와 이메일은 지우고 보내고, 카카오톡 메시지 본문과 사진 원본은 보내지 않아요. 사진 장면 읽기를 켜면 작게 줄인 사진 몇 장을 보내는데, 설정에서 끌 수 있어요. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 있어요.</div></details>
+      <details><summary>아이폰에서도 쓸 수 있나요?</summary><div class="a">지금은 Android 10 이상 폰에서 쓸 수 있어요.</div></details>
+      <details><summary>폰을 바꾸면 일기는 어떻게 되나요?</summary><div class="a">설정에서 백업을 켜 두면 내 구글 드라이브에 저장돼서, 새 폰에서 다시 불러올 수 있어요.</div></details>
+      <details><summary>구독은 어떻게 해지하나요?</summary><div class="a">Google Play 앱의 결제 및 정기 결제 › 정기 결제에서 언제든 해지할 수 있어요. 해지해도 결제한 기간이 끝날 때까지 프리미엄을 쓸 수 있고, 그동안 쓴 일기는 그대로 남아요. 더 궁금한 건 <a href="contact.html">문의하기</a>로 알려 주세요.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 아침 -->
+<section class="final" id="download" data-tone="light">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap final-in">
+    <img class="app rv" src="assets/img/icon-192.png" width="104" height="104" loading="lazy" alt="밤사이 앱 아이콘">
+    <h2 class="rv" style="--d:.06s">오늘 밤부터<br>시작해 보세요</h2>
+    <p class="rv" style="--d:.12s">내일 아침엔 오늘 일기가 와 있을 거예요.</p>
+    <div class="cta-row rv" style="--d:.18s">
+      <a class="btn btn-blue store-live" data-store-link href="https://play.google.com/store/apps/details?id=com.haruple.lifelog"><svg aria-hidden="true"><use href="#i-down"/></svg>Google Play에서 받기</a>
+      <span class="btn btn-blue is-soon store-soon">곧 Google Play에 나와요</span>
+      <span class="cta-note">Android · 가입 없이 바로 시작해요</span>
+    </div>
+  </div>
+</section>
+
 </main>
-<footer>밤사이 · 개발자 김동환 · 문의 <a href="mailto:ghfnrktl23@gmail.com">ghfnrktl23@gmail.com</a></footer></body></html>
+
+<footer class="foot">
+  <div class="foot-in">
+    <a class="brand" href="./"><img src="assets/img/icon-96.webp" width="26" height="26" alt=""><span>밤사이</span></a>
+    <nav aria-label="바닥 메뉴">
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+      <a href="contact.html">문의하기</a>
+    </nav>
+    <p class="copy">개발자 김동환 · ghfnrktl23@gmail.com</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <img src="assets/img/icon-96.webp" width="40" height="40" alt="">
+  <div><b>밤사이</b><span class="s">알아서 써지는 AI 일기</span></div>
+  <a class="btn btn-blue store-live" data-store-link tabindex="-1" href="https://play.google.com/store/apps/details?id=com.haruple.lifelog">받기</a>
+  <a class="btn btn-blue store-soon" tabindex="-1" href="#download">출시 준비 중</a>
+</div>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
