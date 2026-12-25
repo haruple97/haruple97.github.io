@@ -1,1 +1,160 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="스피디 GPS 속도계 앱의 공식 개발자 안내, 지원 및 개인정보처리방침"><title>스피디 — GPS 속도계</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html"><strong>스피디 / SPEEDY</strong></a><nav aria-label="주 메뉴"><a href="privacy.html">개인정보처리방침</a><a href="mailto:ghfnrktl23@gmail.com">문의</a></nav></header><main><section class="hero"><span class="eyebrow">GPS SPEEDOMETER FOR ANDROID</span><h1>지금의 속도,<br>오늘의 주행 기록.</h1><p class="lead">스피디는 GPS로 현재 속도를 확인하고<br>주행 시간과 거리, 평균·최고 속도를 기록하는 앱입니다.</p><span class="pill">Android · 출시 준비 중</span></section><section class="features" aria-label="앱 기능"><div><h2>속도를 한눈에</h2><p>속도 단위와 계기판 범위를 바꾸고, 필요한 경우 HUD 모드를 사용하세요.</p></div><div><h2>주행을 기록</h2><p>주행 기록과 속도 변화를 확인하고 원하는 기록을 직접 공유할 수 있습니다.</p></div><div><h2>나에게 맞는 설정</h2><p>과속 알림 기준, 화면 유지와 자동 기록 옵션을 설정하세요.</p></div></section><section><h2>앱 지원</h2><p>오류나 문의가 있다면 앱 버전과 기기 모델, 발생 상황을 이메일로 알려주세요. 주행 중에는 화면을 조작하지 마세요.</p><p><a href="mailto:ghfnrktl23@gmail.com">개발자에게 문의하기 →</a></p></section></main><footer>스피디 · 개발자 김동환<br>문의: <a href="mailto:ghfnrktl23@gmail.com">ghfnrktl23@gmail.com</a></footer></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>haruple | 하루 곁에 두는 앱</title>
+<meta name="description" content="밤사이, 스피디를 만든 haruple의 앱 모음. 자고 일어나면 일기가 와 있는 AI 일기 앱 밤사이와 GPS 속도계 스피디를 소개해요.">
+<link rel="canonical" href="https://haruple97.github.io/">
+<meta name="theme-color" content="#F5F5F7">
+<meta name="format-detection" content="telephone=no">
+<!-- 네이버 서치어드바이저 확인 태그는 여기에 넣어요. 지우면 확인이 풀려요. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="haruple">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://haruple97.github.io/">
+<meta property="og:title" content="haruple | 하루 곁에 두는 앱">
+<meta property="og:description" content="자고 일어나면 일기가 와 있는 밤사이, 지금 속도와 주행 기록을 보여 주는 스피디.">
+<meta property="og:image" content="https://haruple97.github.io/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://haruple97.github.io/assets/img/og.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/img/mark.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/mark-48.png">
+<link rel="apple-touch-icon" href="assets/img/mark-180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/hub.css">
+<link rel="stylesheet" href="assets/css/gauge.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://haruple97.github.io/#site","url":"https://haruple97.github.io/","name":"haruple","inLanguage":"ko"},
+{"@type":"Person","@id":"https://haruple97.github.io/#dev","name":"김동환","email":"ghfnrktl23@gmail.com","url":"https://haruple97.github.io/"},
+{"@type":"ItemList","name":"haruple 앱","itemListElement":[
+{"@type":"ListItem","position":1,"url":"https://haruple97.github.io/bamsai/","name":"밤사이"},
+{"@type":"ListItem","position":2,"url":"https://haruple97.github.io/speedy/","name":"스피디"}
+]}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="./" aria-label="haruple 홈"><img src="assets/img/mark.svg" width="28" height="28" alt=""><span>haruple</span></a>
+    <nav aria-label="주 메뉴">
+      <a href="#apps">앱</a>
+      <a href="#contact">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="intro">
+  <p class="eyebrow rv">haruple</p>
+  <h1 class="rv">하루 곁에 두는<br>앱을 만들어요</h1>
+  <p class="lead rv">매일 손이 가는 작은 앱을 하나씩 만들고 있어요.<br class="br-d"> 가입 없이 바로 쓰고, 기록은 내 폰에 남는 앱이에요.</p>
+  <ul class="shelf rv" aria-label="앱 바로 가기">
+    <li><a href="#app-bamsai"><img src="bamsai/assets/img/icon-192.png" width="88" height="88" alt=""><span>밤사이</span></a></li>
+    <li><a href="#app-speedy"><img src="speedy/assets/img/icon-192.png" width="88" height="88" alt=""><span>스피디</span></a></li>
+  </ul>
+</section>
+
+<section class="apps" id="apps" aria-label="앱">
+
+  <!-- 앱 하나 = article.tile 하나. 새 앱은 이 블록을 복사해서 테마 클래스(t-이름)와 내용만 바꾸면 돼요. -->
+  <article class="tile t-bamsai rv" id="app-bamsai">
+    <div class="sky" aria-hidden="true"><i class="stars"></i><i class="moon"></i></div>
+    <div class="tile-copy">
+      <img class="tile-icon" src="bamsai/assets/img/icon-192.png" width="64" height="64" alt="">
+      <h2>밤사이</h2>
+      <p class="tile-tag">자고 일어나면 일기가 와 있어요</p>
+      <p class="tile-desc">그날 찍은 사진, 다녀온 곳, 일정으로 하루를 써 주는 AI 일기예요. 피곤해서 그냥 잠든 날도 아침이면 일기가 와 있어요.</p>
+      <div class="tile-cta">
+        <a class="btn btn-light" href="bamsai/">자세히 보기</a>
+        <span class="status">곧 Google Play에 나와요</span>
+      </div>
+    </div>
+    <div class="tile-art" aria-hidden="true">
+      <figure class="ph ph-back"><img src="bamsai/assets/img/screen-today.webp" width="720" height="1488" alt="" loading="lazy"></figure>
+      <figure class="ph ph-front"><img src="bamsai/assets/img/screen-diary.webp" width="720" height="1488" alt="" loading="lazy"></figure>
+    </div>
+  </article>
+
+  <article class="tile t-speedy rv" id="app-speedy">
+    <div class="tile-copy">
+      <img class="tile-icon" src="speedy/assets/img/icon-192.png" width="64" height="64" alt="">
+      <h2>스피디</h2>
+      <p class="tile-tag">지금 속도와 오늘 주행을 한 화면에</p>
+      <p class="tile-desc">폰의 GPS로 현재 속도를 보여 주고, 주행 거리와 시간, 평균·최고 속도를 기록해요. HUD 모드와 과속 알림도 있어요.</p>
+      <div class="tile-cta">
+        <a class="btn btn-light" href="speedy/">자세히 보기</a>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.haruple97.speedometer">Google Play에서 받기</a>
+      </div>
+    </div>
+    <div class="tile-art" aria-hidden="true">
+      <figure class="ph ph-back"><img src="speedy/assets/img/screen-settings.webp" width="608" height="1400" alt="" loading="lazy"></figure>
+      <figure class="ph ph-front ph-gauge">
+        <span class="ph-bar"></span>
+        <svg class="gauge" viewBox="0 0 300 260" data-gauge data-max="200"></svg>
+        <p class="g-max">MAX <b data-top>0</b> km/h <span class="gps">GPS</span></p>
+        <span class="ph-tabs"><i class="on"></i><i></i><i></i></span>
+      </figure>
+    </div>
+  </article>
+
+  <div class="duo">
+    <article class="mini t-next rv">
+      <div class="slot" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h2>다음 앱을 만들고 있어요</h2>
+      <p>새 앱이 나오면 이 자리에 올라와요.</p>
+    </article>
+
+    <article class="mini t-contact rv" id="contact">
+      <h2>쓰다가 막히면<br>메일 주세요</h2>
+      <p>어떤 앱인지, 폰 기종과 함께 적어 주시면 더 빨리 찾아볼 수 있어요. 메일은 직접 읽고 답해요.</p>
+      <p class="mail"><span id="mailAddr">ghfnrktl23@gmail.com</span></p>
+      <div class="mini-cta">
+        <a class="btn btn-dark btn-sm" href="mailto:ghfnrktl23@gmail.com">메일 보내기</a>
+        <button class="btn btn-line btn-sm" type="button" id="copyMail">주소 복사</button>
+      </div>
+      <p class="mini-links"><a href="bamsai/contact.html">밤사이 1:1 문의 →</a></p>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="logo" href="./"><img src="assets/img/mark.svg" width="24" height="24" alt=""><span>haruple</span></a>
+      <p>개발자 김동환<br><a href="mailto:ghfnrktl23@gmail.com">ghfnrktl23@gmail.com</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="앱별 안내">
+      <div>
+        <h3>밤사이</h3>
+        <a href="bamsai/">소개</a>
+        <a href="bamsai/privacy.html">개인정보처리방침</a>
+        <a href="bamsai/terms.html">이용약관</a>
+        <a href="bamsai/contact.html">1:1 문의</a>
+      </div>
+      <div>
+        <h3>스피디</h3>
+        <a href="speedy/">소개</a>
+        <a href="speedy/privacy.html">개인정보처리방침</a>
+        <a href="https://play.google.com/store/apps/details?id=com.haruple97.speedometer">Google Play</a>
+      </div>
+    </nav>
+  </div>
+  <p class="foot-copy">© 2026 haruple</p>
+</footer>
+
+<script src="assets/js/gauge.js" defer></script>
+<script src="assets/js/hub.js" defer></script>
+</body>
+</html>
